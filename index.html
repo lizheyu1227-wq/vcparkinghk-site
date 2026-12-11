@@ -275,7 +275,7 @@
     </header>
 
     <div class="hero">
-      <img class="bg" src="assets/hero-tower.webp" alt="垂直升降塔库效果图：高层钢结构车库内整齐停放着多层车辆" />
+      <img class="bg" src="assets/hero-tower.webp" alt="垂直升降塔库效果图：高层钢结构车库内整齐停放着多层车辆" data-alt-zh="垂直升降塔库效果图：高层钢结构车库内整齐停放着多层车辆" data-alt-en="Rendering of a tower parking system with stacked vehicle bays." />
       <div class="shade"></div>
       <div class="wrap">
         <div class="hero-in">
@@ -456,7 +456,7 @@
 
         <div class="feat">
           <article class="fcard">
-            <figure><img src="assets/planar-interior.webp" alt="平面移动仓储式车库内部效果图：多层载车板与轨道搬运器" /></figure>
+            <figure><img src="assets/planar-interior.webp" alt="平面移动仓储式车库内部效果图：多层载车板与轨道搬运器" data-alt-zh="平面移动仓储式车库内部效果图：多层载车板与轨道搬运器" data-alt-en="Rendering of a multi-level warehouse-style parking interior with vehicle transfer equipment." /></figure>
             <div class="body">
               <h3 data-zh="平面移动（仓储式）· 核心参数" data-en="Planar Moving (PPY) — Key Parameters">平面移动（仓储式）· 核心参数</h3>
               <p class="sub" data-zh="参数来源：伟创官网产品页（载车板式）" data-en="Source: Weichuang official product page (pallet type)">参数来源：伟创官网产品页（载车板式）</p>
@@ -480,7 +480,7 @@
           </article>
 
           <article class="fcard">
-            <figure><img src="assets/rotary-system.webp" alt="垂直循环车库效果图：摩天轮式载车板悬挂多辆汽车，旁为医院大楼" /></figure>
+            <figure><img src="assets/hero-tower.webp" alt="垂直升降塔库效果图：高层钢结构车库内整齐停放着多层车辆" data-alt-zh="垂直升降塔库效果图：高层钢结构车库内整齐停放着多层车辆" data-alt-en="Rendering of a tower parking system with stacked vehicle bays." /></figure>
             <div class="body">
               <h3 data-zh="垂直升降（塔库）· 核心参数" data-en="Tower Type (PCS) — Key Parameters">垂直升降（塔库）· 核心参数</h3>
               <p class="sub" data-zh="参数来源：伟创官网产品页（塔库型）" data-en="Source: Weichuang official product page (tower type)">参数来源：伟创官网产品页（塔库型）</p>
@@ -767,6 +767,9 @@
         function setLang(lang){
           curLang = lang;
           root.lang = lang === 'en' ? 'en' : 'zh-CN';
+          document.querySelectorAll('img[data-alt-zh]').forEach(function(img){
+            img.setAttribute('alt', img.getAttribute(lang === 'en' ? 'data-alt-en' : 'data-alt-zh'));
+          });
           document.querySelectorAll('[data-zh]').forEach(function(el){
             var v = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
             if (v !== null) el.textContent = v;
