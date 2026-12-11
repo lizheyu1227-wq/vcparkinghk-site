@@ -740,7 +740,7 @@
           </div>
           <div>
             <b data-zh="联系" data-en="Contact">联系</b>
-            <p><span data-zh="服务热线：" data-en="Hotline: ">服务热线：</span>+86 18912133781<br />
+            <p><span data-zh="服务热线：" data-en="Hotline: ">服务热线：</span><a href="tel:+8618912133781">+86 18912133781</a><br />
             <span data-zh="邮箱：" data-en="Email: ">邮箱：</span><a href="mailto:lizheyu1227@gmail.com">lizheyu1227@gmail.com</a><br />
             <span data-zh="官网：" data-en="Web: ">官网：</span><a href="https://www.szwchy.com/index.html" target="_blank" rel="noopener">szwchy.com</a></p>
           </div>
@@ -934,7 +934,9 @@
             ? 'Your enquiry reference is <b>' + ref + '</b> (' + stamp + '). Your email client is opening — please keep this reference in the email so the manufacturer can file and reply against it.'
             : '已生成咨询编号 <b>' + ref + '</b>（' + stamp + '），正在打开您的邮件客户端——请保留邮件中的编号，厂家将按编号回复与报备。');
           box.classList.add('show');
-          var subject = (en ? 'Parking project enquiry — ' : '立体车库项目咨询 — ') + (val('place') || '') + ' [' + ref + ']';
+          var selectedSystem = SYS[val('system')];
+          var systemName = selectedSystem ? selectedSystem[en ? 'en' : 'zh'] : val('system');
+          var subject = (en ? 'Parking project enquiry — ' : '立体车库项目咨询 — ') + (val('place') || '') + (systemName ? ' | ' + systemName : '') + (val('spaces') ? ' | ' + val('spaces') + (en ? ' spaces' : ' 车位') : '') + (val('plot') ? ' | ' + val('plot') : '') + ' [' + ref + ']';
           var href = 'mailto:lizheyu1227@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
           window.location.href = href;
         });
