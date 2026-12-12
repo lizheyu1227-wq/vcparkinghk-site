@@ -48,7 +48,13 @@
       .langsw button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:6px 14px;cursor:pointer;min-height:2.25rem}
       .langsw button[aria-pressed="true"]{background:var(--steel-deep);color:#fff}
       @media (prefers-color-scheme: dark){ .langsw button[aria-pressed="true"]{background:var(--accent);color:#1a1206} }
-      @media (max-width:760px){ nav.main{display:none} }
+      @media (max-width:760px){
+        .topbar-in{flex-wrap:wrap}
+        .brand{min-width:0}
+        .brand span{overflow-wrap:anywhere}
+        nav.main{display:flex;order:3;flex-basis:100%;max-width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+        nav.main a{flex:none;white-space:nowrap}
+      }
 
       /* hero */
       .hero{position:relative;color:#fff;background:var(--steel-deep)}
